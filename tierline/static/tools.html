@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tierline tools</title>
+<style>
+  :root { --ink:#14213D; --bg:#F7F6F2; --line:#d9d6cc; --err:#b42318; --warn:#b54708; --info:#475467; --accent:#B4541A; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; color:var(--ink); background:var(--bg); }
+  header { padding:14px 20px; border-bottom:1px solid var(--line); display:flex; gap:16px; align-items:center; }
+  header h1 { font-size:18px; margin:0; } header a { color:var(--accent); font-size:14px; }
+  main { display:grid; grid-template-columns: 280px 1fr; min-height: calc(100vh - 52px); }
+  nav { border-right:1px solid var(--line); padding:12px; }
+  nav button { display:block; width:100%; text-align:left; border:0; background:none; padding:10px; border-radius:8px; cursor:pointer; color:inherit; font-size:14px; }
+  nav button.on { background:#fff; box-shadow:0 0 0 1px var(--line); }
+  nav small { display:block; color:var(--info); font-size:12px; margin-top:2px; }
+  section { padding:16px 24px; overflow:auto; }
+  textarea { width:100%; min-height:260px; font:12px/1.4 ui-monospace, Consolas, monospace; border:1px solid var(--line); border-radius:8px; padding:10px; }
+  .row { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0; }
+  .btn { border:1px solid var(--ink); background:var(--ink); color:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
+  .btn.ghost { background:#fff; color:var(--ink); }
+  .pill { padding:3px 10px; border-radius:99px; font-size:12px; font-weight:600; color:#fff; }
+  .error { background:var(--err); } .warning { background:var(--warn); } .info { background:var(--info); }
+  table { border-collapse:collapse; width:100%; font-size:13px; background:#fff; }
+  th, td { border-bottom:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  pre { white-space:pre-wrap; background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; font-size:13px; }
+  details { margin-top:12px; } .muted { color:var(--info); font-size:13px; } .msg { color:var(--err); font-size:14px; }
+  @media (max-width: 760px) { main { grid-template-columns: 1fr; } nav { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+</head>
+<body>
+<header><h1>Tierline tools</h1><a href="/">PPAP package review</a><span class="muted" id="model"></span></header>
+<main>
+  <nav id="nav"></nav>
+  <section>
+    <h2 id="title" style="margin:0 0 4px"></h2>
+    <div class="muted" id="desc"></div>
+    <div class="row">
+      <button class="btn ghost" id="sample">Load sample</button>
+      <button class="btn" id="run">Run</button>
+      <span class="muted">or read files into field</span>
+      <input id="field" placeholder="e.g. cert_text" size="12">
+      <input type="file" id="files" multiple>
+      <button class="btn ghost" id="runFiles">Run with files</button>
+    </div>
+    <textarea id="input" spellcheck="false"></textarea>
+    <div class="msg" id="msg"></div>
+    <div id="out"></div>
+  </section>
+</main>
+<script>
+let current = null, runId = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+async function api(url, opts) {
+  const r = await fetch(url, opts);
+  const body = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(body.detail || r.statusText);
+  return body;
+}
+
+async function init() {
+  const [mods, st] = await Promise.all([api("/api/modules"), api("/api/status")]);
+  $("model").textContent = "Model: " + st.model;
+  $("nav").innerHTML = mods.map(m => `<button data-k="${m.key}">${m.rank}. ${esc(m.title)}<small>${esc(m.description)}</small></button>`).join("");
+  $("nav").querySelectorAll("button").forEach(b => b.onclick = () => select(mods.find(m => m.key === b.dataset.k)));
+  select(mods[0]);
+}
+
+async function select(m) {
+  current = m;
+  $("nav").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === m.key));
+  $("title").textContent = m.title; $("desc").textContent = m.description;
+  $("out").innerHTML = ""; $("msg").textContent = "";
+  await loadSample();
+}
+
+async function loadSample() {
+  try { $("input").value = JSON.stringify(await api(`/api/modules/${current.key}/sample`), null, 2); }
+  catch { $("input").value = "{}"; }
+}
+
+function render(res) {
+  runId = res.id; const r = res.result;
+  const c = r.counts || {};
+  $("out").innerHTML = `
+    <div class="row"><span class="pill error">${c.error||0} errors</span><span class="pill warning">${c.warning||0} warnings</span>
+      <span class="pill info">${c.info||0} info</span><span class="muted">Draft by ${esc(r.draft_source)} · ${esc(r.model)}</span></div>
+    <table><tr><th>Severity</th><th>Area</th><th>Finding</th><th>Evidence / next step</th></tr>
+    ${r.findings.map(f => `<tr><td><span class="pill ${f.severity}">${f.severity}</span></td><td>${esc(f.element)}</td><td>${esc(f.message)}</td><td>${esc(f.evidence)}</td></tr>`).join("")}</table>
+    <h3>Draft for review</h3><pre>${esc(r.draft)}</pre>
+    <div class="row"><button class="btn" id="ok">Approve</button><button class="btn ghost" id="no">Send back</button>
+      <input id="note" placeholder="Reviewer note" size="40"><span class="muted" id="dec"></span></div>
+    <details><summary>Structured output</summary><pre>${esc(JSON.stringify(r.outputs, null, 2))}</pre></details>`;
+  $("ok").onclick = () => decide("approved"); $("no").onclick = () => decide("rejected");
+}
+
+async function decide(d) {
+  await api(`/api/runs/${runId}/decision`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({decision:d, note:$("note").value})});
+  $("dec").textContent = "Saved: " + d;
+}
+
+$("sample").onclick = loadSample;
+$("run").onclick = async () => {
+  $("msg").textContent = "";
+  let data; try { data = JSON.parse($("input").value || "{}"); } catch (e) { $("msg").textContent = "Input is not valid JSON: " + e.message; return; }
+  try { render(await api(`/api/modules/${current.key}/run`, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(data)})); }
+  catch (e) { $("msg").textContent = e.message; }
+};
+$("runFiles").onclick = async () => {
+  $("msg").textContent = "";
+  if (!$("files").files.length || !$("field").value) { $("msg").textContent = "Pick files and name the input field they fill."; return; }
+  const fd = new FormData();
+  [...$("files").files].forEach(f => fd.append("files", f));
+  fd.append("field", $("field").value); fd.append("inputs", $("input").value || "{}");
+  try { render(await api(`/api/modules/${current.key}/run-files`, {method:"POST", body: fd})); }
+  catch (e) { $("msg").textContent = e.message; }
+};
+init();
+</script>
+</body>
+</html>

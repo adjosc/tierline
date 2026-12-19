@@ -1,0 +1,29 @@
+{
+  "note": "Clause numbers from IATF 16949:2016 with short titles and evidence terms written for this tool (not the standard's text). Check against your licensed copy of the standard and the customer's CSRs. 'core' clauses are ones auditors commonly sample at small suppliers.",
+  "clauses": [
+    {"clause": "4.4.1.2", "title": "Product safety", "core": true, "terms": ["product safety", "safety characteristic"], "question": "How do you identify and control product-safety characteristics from drawing to shipment?"},
+    {"clause": "6.1.2.3", "title": "Contingency plans", "core": true, "terms": ["contingency plan", "contingency"], "question": "Show your contingency plan and the last time it was tested."},
+    {"clause": "7.1.5.1.1", "title": "Measurement systems analysis", "core": true, "terms": ["msa", "gage r&r", "gauge r&r", "grr"], "question": "Show MSA studies for the gages listed in a current control plan."},
+    {"clause": "7.1.5.2.1", "title": "Calibration / verification records", "core": true, "terms": ["calibration", "gage list", "gauge list"], "question": "Pick a gage on the floor: show its calibration record and what you do when one is found out of tolerance."},
+    {"clause": "7.2.2", "title": "On-the-job training", "core": false, "terms": ["training matrix", "on-the-job", "ojt", "training record"], "question": "Show training records for operators on the current shift."},
+    {"clause": "7.2.3", "title": "Internal auditor competency", "core": true, "terms": ["auditor qualification", "auditor competency", "internal auditor"], "question": "How are your internal auditors qualified, and where is the evidence?"},
+    {"clause": "7.5.3.2.1", "title": "Record retention", "core": false, "terms": ["record retention", "retention"], "question": "What is your record retention period, and does it meet each customer's requirement?"},
+    {"clause": "7.5.3.2.2", "title": "Engineering specifications", "core": true, "terms": ["engineering specification", "customer specification", "csr review", "spec review"], "question": "Show how and when you reviewed the latest customer engineering standards and CSRs."},
+    {"clause": "8.3.3.3", "title": "Special characteristics", "core": true, "terms": ["special characteristic", "critical characteristic", "key characteristic"], "question": "Trace one special characteristic through PFMEA, control plan and work instruction."},
+    {"clause": "8.4.2.4", "title": "Supplier monitoring", "core": true, "terms": ["supplier scorecard", "supplier performance", "supplier monitoring"], "question": "Show supplier performance data and what you did about a poor performer."},
+    {"clause": "8.5.1.1", "title": "Control plan", "core": true, "terms": ["control plan"], "question": "Show a control plan and prove the floor follows it."},
+    {"clause": "8.5.1.3", "title": "Verification of job set-ups", "core": true, "terms": ["setup verification", "set-up verification", "first piece", "first-piece"], "question": "Show first-piece / setup verification records for today's jobs."},
+    {"clause": "8.5.1.5", "title": "Total productive maintenance", "core": true, "terms": ["preventive maintenance", "tpm", "pm schedule", "maintenance plan"], "question": "Show PM schedules, completion and maintenance KPIs for key equipment."},
+    {"clause": "8.5.2.1", "title": "Identification and traceability", "core": true, "terms": ["traceability", "lot control", "lot traceability"], "question": "Trace a shipped lot back to its raw material heat."},
+    {"clause": "8.5.6.1.1", "title": "Temporary change of process controls", "core": false, "terms": ["alternate process", "temporary change", "backup method"], "question": "List approved alternate process controls and how you verify them."},
+    {"clause": "8.7.1.4", "title": "Control of reworked product", "core": false, "terms": ["rework"], "question": "Show the rework instruction and records for the last rework."},
+    {"clause": "8.7.1.7", "title": "Nonconforming product disposition", "core": true, "terms": ["nonconforming", "ncr", "non-conforming", "scrap"], "question": "Walk me through the last nonconforming material report."},
+    {"clause": "9.1.1.1", "title": "Monitoring manufacturing processes", "core": true, "terms": ["process study", "capability", "cpk", "ppk", "spc"], "question": "Show current process capability for special characteristics."},
+    {"clause": "9.2.2.1", "title": "Internal audit programme", "core": true, "terms": ["internal audit", "audit schedule", "audit programme", "audit program"], "question": "Show the internal audit schedule covering QMS, process and product audits."},
+    {"clause": "9.3.2.1", "title": "Management review inputs", "core": true, "terms": ["management review"], "question": "Show the last management review minutes and actions."},
+    {"clause": "10.2.3", "title": "Problem solving", "core": true, "terms": ["8d", "problem solving", "corrective action", "root cause"], "question": "Show a closed 8D, including the escape point and verification."},
+    {"clause": "10.2.4", "title": "Error-proofing", "core": true, "terms": ["error proofing", "error-proofing", "poka-yoke", "poka yoke"], "question": "List error-proofing devices and show their verification checks."},
+    {"clause": "10.3.1", "title": "Continual improvement", "core": false, "terms": ["continual improvement", "continuous improvement", "kaizen"], "question": "What improvement projects are running, and how are results measured?"}
+  ],
+  "max_age_months": {"management review": 12, "internal audit": 12, "contingency plan": 12}
+}

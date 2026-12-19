@@ -1,0 +1,8 @@
+{
+  "today": "2026-12-14",
+  "rfq_text": "Hi team,\n\nPlease quote the attached print.\nP/N: BRK-2207 Rev C\nMaterial: 6061-T6 aluminum, clear anodize type II\nStock: 4 x 2.5 x 1.25 in\nCritical bore 0.750 +/- .0008, all other dims +/- .005\nQuantities: 50, 250, 1000 pcs\nEAU 6,000\nNeed by 01/20/2027. Quotes due 12/19/2026.\n\nThanks,\nDana - Purchasing",
+  "history": [
+    {"part_number": "BRK-1980", "material": "6061-T6 aluminum", "volume_in3": 11.0, "qty": 250, "unit_price": 38.5, "won": true},
+    {"part_number": "SHF-0042", "material": "4140 steel", "volume_in3": 9.0, "qty": 250, "unit_price": 27.0, "won": false}
+  ]
+}

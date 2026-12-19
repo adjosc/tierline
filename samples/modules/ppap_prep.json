@@ -1,0 +1,14 @@
+{
+  "today": "2026-12-14",
+  "part_number": "TL-48213-A",
+  "revision": "C",
+  "customer": "example_oem",
+  "level": 3,
+  "reason": "engineering change",
+  "due_date": "2026-12-24",
+  "answers": {"change_not_on_drawing": true, "customer_requires_eng_approval": false, "design_responsible": false,
+              "appearance_item": false, "has_checking_aids": true, "outside_lab": true},
+  "ready": ["design_records", "eng_change_docs", "pfd"],
+  "owners": {"pfmea": "Maria (quality)", "control_plan": "Maria (quality)", "dimensional": "Lab - Jon",
+             "process_studies": "Jon", "msa": "Jon", "psw": "Plant manager"}
+}

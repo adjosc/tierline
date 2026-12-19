@@ -1,0 +1,20 @@
+{
+  "today": "2026-12-14",
+  "documents": [
+    {"name": "QP-01 Quality manual", "date": "2025-03-01", "text": "Covers product safety, record retention 15 years, contingency plan reference."},
+    {"name": "Contingency plan", "date": "2024-06-15"},
+    {"name": "Gage list and calibration log", "date": "2026-11-30"},
+    {"name": "MSA studies 2026", "date": "2026-08-01"},
+    {"name": "Training matrix", "date": "2026-10-01"},
+    {"name": "Control plan TL-48213 rev 5", "date": "2026-09-12", "text": "special characteristic SC on hole"},
+    {"name": "First piece setup verification form", "date": "2026-12-10"},
+    {"name": "PM schedule CNC cells", "date": "2026-11-01"},
+    {"name": "NCR log", "date": "2026-12-09"},
+    {"name": "SPC capability report Q3", "date": "2026-10-05"},
+    {"name": "Internal audit schedule 2026", "date": "2026-01-10"},
+    {"name": "Management review minutes", "date": "2025-09-20"},
+    {"name": "8D QN-51002 closed", "date": "2026-05-02"},
+    {"name": "Supplier scorecard Q3", "date": "2026-10-15"},
+    {"name": "Lot traceability procedure", "date": "2022-02-01"}
+  ]
+}

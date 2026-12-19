@@ -1,0 +1,5 @@
+{
+  "po": {"number": "PO-77812", "grade": "AISI 4140", "heat": "H-58821",
+         "mechanical_min": {"tensile_ksi": 95, "yield_ksi": 60}, "require_melt_country": ["USA", "United States", "Canada", "Mexico"]},
+  "cert_text": "ACME STEEL MILL TEST REPORT\nCustomer: Example Machining LLC   PO: PO-77812\nGrade: AISI 4140 cold drawn bar 1.500 in round\nHeat No: H-58812\nC Mn P S Si Cr Mo\n0.41 0.88 0.012 0.022 0.25 1.15 0.18\nTensile strength: 102 ksi\nYield strength: 58 ksi\nElongation: 18 %\nMelted and manufactured in USA.\nWe certify that this material conforms to the specification above."
+}

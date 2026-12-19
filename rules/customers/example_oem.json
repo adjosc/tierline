@@ -1,0 +1,27 @@
+{
+  "name": "Example OEM (template)",
+  "note": "A made-up rule set showing the format. Replace with the real customer-specific requirements from your customer's supplier portal. Do not treat these as any real OEM's requirements.",
+  "submission_levels": {
+    "2": ["psw", "design_records", "dimensional", "material_performance", "control_plan"]
+  },
+  "required_evidence": [
+    {
+      "id": "imds",
+      "description": "IMDS material data submission ID recorded",
+      "any_of": ["imds"],
+      "severity": "error"
+    },
+    {
+      "id": "packaging",
+      "description": "Packaging approval or packaging data sheet included",
+      "any_of": ["packaging approval", "packaging data", "pack spec"],
+      "severity": "warning"
+    },
+    {
+      "id": "run_at_rate",
+      "description": "Run-at-rate or capacity verification recorded",
+      "any_of": ["run at rate", "run-at-rate", "capacity verification"],
+      "severity": "warning"
+    }
+  ]
+}

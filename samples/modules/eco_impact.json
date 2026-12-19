@@ -1,0 +1,24 @@
+{
+  "part_number": "TL-48213-A",
+  "old_rev": "C",
+  "new_rev": "D",
+  "old_characteristics": [
+    {"id": "C1", "description": "Hole diameter", "nominal": 10.0, "tol_plus": 0.1, "tol_minus": 0.1, "special": ""},
+    {"id": "C2", "description": "Flange thickness", "nominal": 3.0, "tol_plus": 0.15, "tol_minus": 0.15, "special": ""},
+    {"id": "C3", "description": "Overall length", "nominal": 120.0, "tol_plus": 0.5, "tol_minus": 0.5, "special": ""}
+  ],
+  "new_characteristics": [
+    {"id": "C1", "description": "Hole diameter", "nominal": 10.0, "tol_plus": 0.03, "tol_minus": 0.03, "special": "SC"},
+    {"id": "C2", "description": "Flange thickness", "nominal": 3.0, "tol_plus": 0.15, "tol_minus": 0.15, "special": ""},
+    {"id": "C3", "description": "Overall length", "nominal": 120.0, "tol_plus": 0.5, "tol_minus": 0.5, "special": ""},
+    {"id": "C4", "description": "Hole position", "nominal": 0.0, "tol_plus": 0.2, "tol_minus": 0.0, "special": ""}
+  ],
+  "documents": [
+    {"name": "PFMEA TL-48213 rev 7", "type": "pfmea", "text": "OP20 drill: C1 hole diameter oversize - worn drill. OP30 deburr: burr on hole."},
+    {"name": "Control plan TL-48213 rev 5", "type": "control_plan", "text": "OP20 C1 hole diameter 10.0 +/-0.1 caliper 1/50. OP40 C3 overall length."},
+    {"name": "WI-020 Drill", "type": "work_instruction", "text": "Check hole diameter (C1) with caliper every 50 parts."}
+  ],
+  "gages": [
+    {"id": "CAL-07", "type": "caliper", "resolution": 0.01, "characteristics": ["C1"]}
+  ]
+}

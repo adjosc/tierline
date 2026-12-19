@@ -1,0 +1,24 @@
+{
+  "today": "2026-12-14",
+  "customer": "example_oem",
+  "part_number": "TL-48213-A",
+  "complaint": {
+    "number": "QN-55120",
+    "received": "2026-12-01",
+    "description": "Customer found 14 brackets TL-48213-A with burr on mounting hole at assembly line 2.",
+    "qty_suspect": 1200
+  },
+  "completed_steps": ["D3"],
+  "eight_d": {
+    "team": ["Maria (quality)", "Jon (production)"],
+    "containment": ["Sorted 1,200 suspect parts at customer plant: 14 rejected", "Sorted finished goods in warehouse: 3 rejected"],
+    "why_occurrence": ["Burr left on hole", "Deburr step skipped"],
+    "root_cause_occurrence": "Operator error - deburr step skipped",
+    "corrective_actions": [{"action": "Retrain operators on deburr", "owner": "Jon", "due": "2026-12-20", "type": "occurrence"}],
+    "prevent_recurrence": ["Update work instruction for OP 30"]
+  },
+  "history": [
+    {"id": "QN-51002", "part_number": "TL-48213-A", "defect": "burr on mounting hole bracket", "root_cause": "worn deburr tool"},
+    {"id": "QN-50110", "part_number": "SHF-0042", "defect": "shaft diameter oversize", "root_cause": "thermal growth"}
+  ]
+}

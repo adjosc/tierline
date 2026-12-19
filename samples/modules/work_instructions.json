@@ -1,0 +1,13 @@
+{
+  "part_number": "TL-48213-A",
+  "operation": "OP 30 Deburr and inspect",
+  "notes": "load part in fixture, then deburr both mounting holes with the countersink tool. make sure no burr on the back side\nBlow off chips\nthe holes should look clean\nPlace part in tote, 50 per layer",
+  "control_plan": [
+    {"op": "30", "char_id": "C1", "characteristic": "Hole diameter", "spec": "10.00 +/-0.03 mm", "gage": "pin gage set PG-10", "frequency": "every 25 parts", "reaction_plan": "Stop, quarantine since last good check, call quality"},
+    {"op": "30", "char_id": "C5", "characteristic": "Burr-free edge", "spec": "no burr by touch", "gage": "visual / touch", "frequency": "100%", "reaction_plan": ""},
+    {"op": "20", "char_id": "C3", "characteristic": "Overall length", "spec": "120 +/-0.5", "gage": "caliper", "frequency": "1 per hour", "reaction_plan": "Adjust stop"}
+  ],
+  "ppe": [],
+  "hazards": ["Sharp edges", "Compressed air"],
+  "languages": ["Spanish"]
+}

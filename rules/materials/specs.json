@@ -1,0 +1,13 @@
+{
+  "note": "Chemistry limits (weight %) as commonly published for these grades. Before using with a client, check each range against the exact specification and revision on the purchase order (SAE J403/J404, ASTM B221/B211, customer specs). Mechanical minimums depend on product form, size and temper, so they are taken from the purchase order, not from here.",
+  "grades": {
+    "AISI 1018": {"aliases": ["1018", "c1018", "sae 1018", "aisi 1018"],
+                  "chemistry": {"C": [0.15, 0.20], "Mn": [0.60, 0.90], "P": [null, 0.030], "S": [null, 0.050]}},
+    "AISI 4140": {"aliases": ["4140", "aisi 4140", "sae 4140"],
+                  "chemistry": {"C": [0.38, 0.43], "Mn": [0.75, 1.00], "P": [null, 0.035], "S": [null, 0.040],
+                                "Si": [0.15, 0.35], "Cr": [0.80, 1.10], "Mo": [0.15, 0.25]}},
+    "6061": {"aliases": ["6061", "6061-t6", "6061-t651", "aa6061"],
+             "chemistry": {"Si": [0.40, 0.80], "Fe": [null, 0.70], "Cu": [0.15, 0.40], "Mn": [null, 0.15],
+                           "Mg": [0.80, 1.20], "Cr": [0.04, 0.35], "Zn": [null, 0.25], "Ti": [null, 0.15]}}
+  }
+}

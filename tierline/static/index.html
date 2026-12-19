@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tierline · PPAP review</title>
+<style>
+  :root { --ink:#14213D; --muted:#4A5568; --bg:#F7F6F2; --card:#FFFFFF; --line:#E2DED3; --accent:#B4541A;
+          --err:#B42318; --err-bg:#FEE4E2; --warn:#8A5A00; --warn-bg:#FEF0C7; --info:#175CD3; --info-bg:#E0EAFF; --ok:#067647; --ok-bg:#DCFAE6; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--ink); }
+  header { display:flex; align-items:center; justify-content:space-between; padding:16px 32px; background:var(--ink); color:#F7F6F2; }
+  header h1 { margin:0; font-size:20px; letter-spacing:-0.01em; }
+  header .model { font-size:13px; color:#C9D1E0; }
+  main { display:grid; grid-template-columns:360px 1fr; gap:24px; padding:24px 32px; max-width:1400px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:20px; margin-bottom:24px; }
+  h2 { font-size:16px; margin:0 0 12px; }
+  label { display:block; font-size:13px; color:var(--muted); margin:12px 0 4px; }
+  input, select, textarea { width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; font:inherit; background:#fff; }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--ink); }
+  button.danger { background:#fff; color:var(--err); border-color:var(--err); }
+  button:disabled { opacity:0.5; cursor:wait; }
+  .list-item { padding:10px 12px; border-radius:8px; cursor:pointer; border:1px solid transparent; }
+  .list-item:hover, .list-item.active { background:#F1EEE6; border-color:var(--line); }
+  .list-item .pn { font-weight:600; }
+  .list-item .meta { font-size:12px; color:var(--muted); }
+  .pill { display:inline-block; font-size:12px; font-weight:600; padding:2px 8px; border-radius:999px; margin-right:4px; }
+  .error { color:var(--err); background:var(--err-bg); } .warning { color:var(--warn); background:var(--warn-bg); }
+  .info { color:var(--info); background:var(--info-bg); } .approved { color:var(--ok); background:var(--ok-bg); }
+  .rejected { color:var(--err); background:var(--err-bg); } .pending_review { color:var(--warn); background:var(--warn-bg); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; color:var(--muted); font-weight:600; border-bottom:2px solid var(--ink); padding:8px; }
+  td { border-bottom:1px solid var(--line); padding:8px; vertical-align:top; }
+  td.ev { color:var(--muted); font-size:12px; }
+  pre.summary { white-space:pre-wrap; font-family:inherit; background:#F1EEE6; padding:16px; border-radius:8px; margin:0; }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .empty { color:var(--muted); padding:48px; text-align:center; }
+  dl { display:grid; grid-template-columns:200px 1fr; gap:6px 12px; margin:0; font-size:14px; }
+  dt { color:var(--muted); }
+  .hint { font-size:12px; color:var(--muted); margin-top:8px; }
+</style>
+</head>
+<body>
+<header><a href="/tools" style="float:right;margin-left:16px">All tools (quoting, 8D, EDI and more) &rarr;</a><h1>Tierline · PPAP review</h1><span class="model" id="model">…</span></header>
+<main>
+  <aside>
+    <div class="card">
+      <h2>Review a PPAP package</h2>
+      <form id="upload">
+        <label for="files">Package files (PDF, Excel, CSV, text)</label>
+        <input id="files" name="files" type="file" multiple required>
+        <label for="part">Part number (optional)</label>
+        <input id="part" name="part_number" placeholder="Read from the documents if blank">
+        <label for="level">Submission level</label>
+        <select id="level" name="level">
+          <option value="1">Level 1 — warrant only</option>
+          <option value="2">Level 2 — warrant + limited data</option>
+          <option value="3" selected>Level 3 — warrant + complete data</option>
+          <option value="4">Level 4 — customer defined</option>
+          <option value="5">Level 5 — complete data at supplier site</option>
+        </select>
+        <label for="customer">Customer requirements</label>
+        <select id="customer" name="customer"><option value="">None</option></select>
+        <div style="margin-top:16px"><button id="go" type="submit">Run review</button></div>
+        <p class="hint">The agent checks and drafts. Nothing is sent to a customer.</p>
+      </form>
+    </div>
+    <div class="card"><h2>Packages</h2><div id="list"></div></div>
+  </aside>
+  <section id="detail"><div class="card empty">Upload a package, or pick one from the list.</div></section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs = {}, ...kids) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k.startsWith("on")) n.addEventListener(k.slice(2), v); else n.setAttribute(k, v); }
+  for (const k of kids.flat()) n.append(k instanceof Node ? k : document.createTextNode(k ?? ""));
+  return n;
+};
+const pill = (cls, text) => el("span", { class: `pill ${cls}` }, text);
+const statusLabel = { pending_review: "Pending review", approved: "Approved", rejected: "Rejected" };
+let current = null;
+
+async function loadStatus() {
+  const s = await (await fetch("/api/status")).json();
+  $("#model").textContent = `Model: ${s.model} · v${s.version}`;
+  for (const c of s.customers) $("#customer").append(el("option", { value: c.id }, c.name));
+}
+
+async function loadList() {
+  const items = await (await fetch("/api/packages")).json();
+  const box = $("#list"); box.replaceChildren();
+  if (!items.length) { box.append(el("div", { class: "hint" }, "No packages yet.")); return; }
+  for (const p of items) {
+    box.append(el("div", { class: "list-item" + (p.id === current ? " active" : ""), onclick: () => show(p.id) },
+      el("div", { class: "pn" }, p.part_number || "Unknown part"),
+      el("div", { class: "meta" }, `${new Date(p.created_at).toLocaleString()} · Level ${p.level}`),
+      el("div", {}, pill(p.status, statusLabel[p.status]), p.counts.error ? pill("error", `${p.counts.error} errors`) : "",
+        p.counts.warning ? pill("warning", `${p.counts.warning} warnings`) : "")));
+  }
+}
+
+async function show(id) {
+  current = id; loadList();
+  const p = await (await fetch(`/api/packages/${id}`)).json();
+  const r = p.review;
+  const findings = el("table", {}, el("tr", {}, el("th", {}, "Severity"), el("th", {}, "Element"), el("th", {}, "Finding"), el("th", {}, "Evidence")),
+    r.findings.map(f => el("tr", {}, el("td", {}, pill(f.severity, f.severity)), el("td", {}, f.element), el("td", {}, f.message), el("td", { class: "ev" }, f.evidence))));
+  const docs = el("table", {}, el("tr", {}, el("th", {}, "File"), el("th", {}, "PPAP element"), el("th", {}, "Recognised by")),
+    r.documents.map(d => el("tr", {}, el("td", {}, d.name), el("td", {}, d.element_name || "Unclassified"), el("td", { class: "ev" }, d.classified_by || "—"))));
+  const psw = el("dl", {}, Object.entries(r.psw_draft).flatMap(([k, v]) => [el("dt", {}, k.replaceAll("_", " ")), el("dd", { style: "margin:0" }, Array.isArray(v) ? v.join(", ") : String(v))]));
+  const note = el("textarea", { rows: "2", placeholder: "Reviewer note (optional)" });
+  const decide = async (decision) => {
+    await fetch(`/api/packages/${id}/decision`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ decision, note: note.value }) });
+    show(id);
+  };
+  $("#detail").replaceChildren(
+    el("div", { class: "card" },
+      el("div", { class: "row" }, el("h2", { style: "margin:0;flex:1" }, `${r.identity.part_number || "Unknown part"} · rev ${r.identity.revision || "?"}`), pill(p.status, statusLabel[p.status])),
+      el("p", { class: "hint" }, `Level ${p.level} · ${p.customer || "no customer rules"} · summary by ${r.summary_source === "model" ? r.model : "rules template"}`),
+      el("pre", { class: "summary" }, r.summary),
+      el("div", { class: "row", style: "margin-top:16px" }, note),
+      el("div", { class: "row", style: "margin-top:8px" },
+        el("button", { onclick: () => decide("approved") }, "Approve for submission"),
+        el("button", { class: "danger", onclick: () => decide("rejected") }, "Send back for fixes"),
+        el("a", { href: `/api/packages/${id}/report.md`, download: `ppap-review-${id}.md` }, el("button", { class: "secondary", type: "button" }, "Download report"))),
+      p.reviewer_note ? el("p", { class: "hint" }, `Reviewer note: ${p.reviewer_note}`) : ""),
+    el("div", { class: "card" }, el("h2", {}, `Findings (${r.counts.error} errors, ${r.counts.warning} warnings, ${r.counts.info} info)`), findings),
+    el("div", { class: "card" }, el("h2", {}, "Draft part submission warrant"), psw),
+    el("div", { class: "card" }, el("h2", {}, "Documents"), docs));
+}
+
+$("#upload").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const btn = $("#go"); btn.disabled = true; btn.textContent = "Reviewing…";
+  try {
+    const res = await fetch("/api/packages", { method: "POST", body: new FormData(e.target) });
+    if (!res.ok) throw new Error((await res.json()).detail || res.statusText);
+    const { id } = await res.json();
+    e.target.reset(); await show(id);
+  } catch (err) { alert(`Review failed: ${err.message}`); }
+  finally { btn.disabled = false; btn.textContent = "Run review"; }
+});
+
+loadStatus(); loadList();
+</script>
+</body>
+</html>

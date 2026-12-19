@@ -1,0 +1,18 @@
+{
+  "part_number": "TL-48213-A",
+  "description": "Steel mounting bracket",
+  "hts": "[confirm with broker]",
+  "method": "net_cost",
+  "net_cost": 12.40,
+  "threshold_pct": 75,
+  "threshold_note": "Example value only. Confirm the correct threshold for this part's category with trade counsel.",
+  "bom": [
+    {"component": "Steel coil (blank)", "cost": 3.10, "origin_country": "US", "originating": true, "supplier_statement_on_file": true},
+    {"component": "Weld nut M8", "cost": 0.42, "origin_country": "CN"},
+    {"component": "E-coat", "cost": 0.65, "origin_country": "US", "originating": true, "supplier_statement_on_file": false},
+    {"component": "Rubber isolator", "cost": 1.20, "origin_country": "MX"},
+    {"component": "Bushing", "cost": 0.95, "origin_country": "DE"}
+  ],
+  "parties": {"certifier": "Producer", "producer": "Example Machining LLC, Michigan"},
+  "blanket_period": "2027-01-01 to 2027-12-31"
+}

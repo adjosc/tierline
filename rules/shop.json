@@ -1,0 +1,33 @@
+{
+  "note": "Example shop rates. Replace every number with the client shop's real rates, material prices and capabilities before quoting anything.",
+  "margin_pct": 25,
+  "material_scrap_pct": 10,
+  "standard_lead_days": 15,
+  "quote_valid_days": 30,
+  "first_article_hours": 1.0,
+  "capabilities": {
+    "min_tolerance_in": 0.0005,
+    "max_envelope_in": [40, 20, 20]
+  },
+  "machine_rates_per_hr": {
+    "saw": 45,
+    "cnc_mill_3axis": 85,
+    "cnc_mill_5axis": 135,
+    "cnc_lathe": 75,
+    "deburr": 40,
+    "inspection": 65
+  },
+  "materials": {
+    "6061-T6 aluminum": {"density_lb_in3": 0.0975, "price_per_lb": 3.10, "aliases": ["6061-t6", "6061", "al 6061"]},
+    "1018 steel": {"density_lb_in3": 0.284, "price_per_lb": 1.05, "aliases": ["1018", "c1018"]},
+    "4140 steel": {"density_lb_in3": 0.284, "price_per_lb": 1.60, "aliases": ["4140"]},
+    "304 stainless": {"density_lb_in3": 0.289, "price_per_lb": 4.20, "aliases": ["304 ss", "304 stainless", "ss304", "ss 304"]},
+    "acetal (Delrin)": {"density_lb_in3": 0.0513, "price_per_lb": 6.00, "aliases": ["delrin", "acetal", "pom"]}
+  },
+  "finishes": {
+    "anodize type II": {"per_part": 1.20, "lot_charge": 150, "lead_days": 5, "aliases": ["anodize", "type ii", "anodized"]},
+    "zinc plate": {"per_part": 0.45, "lot_charge": 125, "lead_days": 4, "aliases": ["zinc plate", "zinc plated", "zinc"]},
+    "black oxide": {"per_part": 0.35, "lot_charge": 95, "lead_days": 3, "aliases": ["black oxide"]},
+    "passivate": {"per_part": 0.40, "lot_charge": 110, "lead_days": 3, "aliases": ["passivate", "passivation"]}
+  }
+}

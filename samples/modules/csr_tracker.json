@@ -1,0 +1,7 @@
+{
+  "customer": "example_oem",
+  "new_revision": "Rev 2027",
+  "effective_date": "2027-01-01",
+  "old_text": "1 Scope\nThis manual applies to all production suppliers.\n2 PPAP\nSuppliers shall submit PPAP at level 3 unless told otherwise.\n3 Records\nQuality records shall be retained for 10 years after the part is out of production.\n4 Changes\nSuppliers must notify the buyer of any process change 30 days before implementation.\n5 Labels\nEach container shall carry a barcode label.",
+  "new_text": "1 Scope\nThis manual applies to all production and service suppliers.\n2 PPAP\nSuppliers shall submit PPAP at level 3 unless told otherwise.\n3 Records\nQuality records shall be retained for 15 years after the part is out of production.\n4 Changes\nSuppliers must notify the buyer of any process change 90 days before implementation and obtain written approval.\n6 Cybersecurity\nSuppliers shall hold a current TISAX label or equivalent information security assessment.\n7 Sub-tier\nSuppliers must flow down these requirements to their sub-tier suppliers."
+}
